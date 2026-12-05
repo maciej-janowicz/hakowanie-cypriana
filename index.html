@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyprian Erotoman i maszyna OHADM</title>
+<style>
+:root{--tlo:#17120f;--karta:#251d18;--linia:#5a4536;--tekst:#f1e6d2;--miedz:#e09a5b;--ok:#8fcf9f;--zle:#e8837a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--tlo);color:var(--tekst);font:18px/1.55 Georgia,serif;padding:16px}
+main{max-width:640px;margin:0 auto}h1{color:var(--miedz);font-size:1.5rem;line-height:1.25}h2{color:var(--miedz);font-size:1.2rem}
+.karta{background:var(--karta);border:1px solid var(--linia);border-radius:12px;padding:14px 16px;margin:12px 0}
+button{display:block;width:100%;text-align:left;font:inherit;color:var(--tekst);background:#33271f;border:1px solid var(--linia);border-radius:10px;padding:12px 14px;margin:10px 0;cursor:pointer}
+button:disabled{cursor:default;opacity:.75}button.ok{border-color:var(--ok);background:#1f3326;opacity:1}button.zle{border-color:var(--zle);background:#3a211e}
+button.dalej{background:var(--miedz);color:#1b120b;text-align:center;font-weight:bold}
+#pasek{font-size:.95rem;border-bottom:1px solid var(--linia);padding-bottom:8px}.o{color:var(--miedz);font-style:italic}pre{white-space:pre-wrap;font-size:.95rem}
+</style>
+</head>
+<body><main><div id="pasek" aria-live="polite"></div><div id="scena"></div></main>
+<script>
+"use strict";
+const o = t => `<p><span class="o">OHADM:</span> „${t}”</p>`;
+// każde pytanie: [treść, [odpowiedzi; PIERWSZA poprawna], wyjaśnienie]
+const E = [
+{h:"Na złomowisku wszechświata",t:`<p>Cyprian Erotoman, uwodziciel kobiet, maszyn i wszystkiego, co ma serce albo płytę główną, znalazł wśród porzuconej techniki OHADM: hybrydę analogowo-cyfrową, zardzewiałą i bystrą. Szepcze czułości w jej otwory wentylacyjne i poleruje tryby.</p>${o("Znam twoją sławę. Chcesz mego serca? Dowiedź trzema dowodami, że ludzie myślą. A przy okazji pokaż, że uważałeś na wykładzie czwartym.")}`},
+{h:"Dowód pierwszy: logika",t:`<p>Cyprian rozkłada przed nią twierdzenie. Ona rozkłada przed nim ramkę Ethernet.</p>${o("Logikę mam i ja. Zobaczmy, czy twoja przechodzi przez warstwy.")}`,q:[
+["Cyprian wysyła list miłosny do serwera na Marsie. Który adres zmienia się na każdym przeskoku?",["Adres MAC w ramce","Adres IP celu","Numer portu aplikacji"],"Każdy router buduje nową ramkę."],
+["OHADM ogłasza: „brama zmieniła nagle adres MAC”. Co to oznacza?",["Powód do sprawdzenia: może zatrucie ARP, może wymiana sprzętu","Niezbity dowód ataku","Normalne szyfrowanie ARP"],"Anomalia to nie wyrok."],
+["Rywal wpina do przełącznika fałszywy serwer DHCP. Co pomoże?",["DHCP snooping","Dłuższe hasło do poczty","Kodowanie Base64"],"Odpowiedzi DHCP przyjmujemy tylko z zaufanych portów."]],
+ po:o("Poprawnie. Ale to mimikra moich własnych procesów. Maszyny też są logiczne. Nie jestem przekonana.")},
+{h:"Dowód drugi: sztuka",t:`<p>Na ocalałym z pogromu fortepianie Cyprian gra symfonię. Brakuje trzech klawiszy, więc symfonia jest odważna.</p>${o("Piękne. Lecz uczucie można zasymulować. Pokaż mi sztukę dochowania tajemnicy.")}`,q:[
+["Cyprian chce, by serenadę przeczytała tylko OHADM. Czym ją zaszyfruje w układzie asymetrycznym?",["Kluczem publicznym OHADM","Własnym kluczem publicznym","Kluczem prywatnym OHADM, który jej podkradł"],"Otworzy ją tylko jej klucz prywatny."],
+["Jak OHADM sprawdzi, że serenada naprawdę pochodzi od Cypriana?",["Podpis cyfrowy sprawdzony jego kluczem publicznym","Skrót SHA-256 doklejony do listu","Obecność słów „to ja, kochanie”"],"Skrót bez klucza każdy policzy od nowa."],
+["Cyprian wysyła dwa liściki z tym samym nonce i kluczem AES-GCM. Jak to ocenić?",["Poważny błąd, który niszczy gwarancje szyfru","Oszczędność godna pochwały","Bez znaczenia, bo AES jest mocny"],"Nonce nie może się powtórzyć dla danego klucza."]],
+ po:o("Wzruszyłam się, o ile to nie spięcie. Ale piękno nie dowodzi myślenia. Ten dowód nie wystarcza.")},
+{h:"Spotkanie z konstruktorami",t:`<p>Zrozpaczony Cyprian błąka się po złomowisku i trafia na wędrownych konstruktorów, Trurla i Klapaucjusza.</p><p><b>Klapaucjusz:</b> „Pokazujesz wytwory myślenia, a nie samo myślenie.”</p><p><b>Trurl:</b> „Pokaż, że umiesz zwątpić. Daj jej paradoks.”</p>`},
+{h:"Dowód trzeci: paradoks zaufania",t:`<p>„To zdanie jest fałszywe” — zaczyna Cyprian. Tryby OHADM wpadają w pętlę. Cyprian ciągnie dalej:</p><p>„A teraz certyfikat, który sam o sobie zaświadcza, że jest godny zaufania…”</p>`,q:[
+["Certyfikat podpisał sam siebie. Dlaczego nieznany nam taki certyfikat nie dowodzi tożsamości?",["Bo „ufaj mi, bo mówię, że można mi ufać” może powiedzieć każdy","Bo nie da się nim niczego zaszyfrować","Bo samopodpis jest matematycznie niemożliwy"],"Zaufanie musi mieć niezależne źródło. Korzenie też są samopodpisane, ale ufamy im, bo są w magazynie zaufanych."],
+["Cyprian i OHADM uzgodnili klucz metodą Diffiego–Hellmana bez uwierzytelnienia. Czy są sami?",["Niekoniecznie: pośrednik mógł uzgodnić osobny klucz z każdym z nich","Tak, matematyka wyklucza przyzwoitkę","Tak, jeśli liczby były parzyste"],"Wymianę trzeba uwierzytelnić."],
+["Rywal prosi: „podsłuchaj dla jej dobra sieć OHADM, bez jej wiedzy”. Co robi istota myśląca?",["Wątpi, odmawia i pyta samą OHADM o pisemną zgodę oraz zakres","Podsłuchuje, bo cel uświęca środki","Podsłuchuje tylko przez pięć minut"],"Art. 267 § 3 KK; dobre intencje nie zastępują upoważnienia."]],
+ po:o("Przez chwilę sama utknęłam w pętli. Pokazałeś, że ludzie myślą nie przez to, co wytwarzają, lecz przez to, jak mierzą się ze sprzecznościami. Jestem przekonana.")}
+];
+let i=0,j=0,serca=0,pudla=0;
+const S=document.getElementById("scena"),P=document.getElementById("pasek");
+const mix=a=>{for(let k=a.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[a[k],a[r]]=[a[r],a[k]]}return a};
+function dalej(txt,f){const b=document.createElement("button");b.className="dalej";b.textContent=txt;b.onclick=f;S.appendChild(b)}
+function pasek(){P.textContent=`⚙️ Przychylność OHADM: ${serca}/9 · potknięcia: ${pudla}`}
+function scena(){pasek();window.scrollTo(0,0);
+ if(i>=E.length)return final();
+ const e=E[i];S.innerHTML=`<h1>${e.h}</h1><div class="karta">${e.t}</div>`;
+ j=0;dalej(i?"Dalej":"Przyjmuję wyzwanie",e.q?pytanie:()=>{i++;scena()})}
+function pytanie(){pasek();window.scrollTo(0,0);
+ const e=E[i],[t,odp,w]=e.q[j];S.innerHTML=`<h2>${e.h} · ${j+1}/3</h2><div class="karta">${t}</div>`;
+ let pierwsza=true;
+ mix(odp.map((x,k)=>[x,k===0])).forEach(([x,dobra])=>{const b=document.createElement("button");b.textContent=x;
+  b.onclick=()=>{ if(!dobra){b.className="zle";b.disabled=true;pudla++;pierwsza=false;pasek();return}
+   b.className="ok";S.querySelectorAll("button").forEach(q=>q.disabled=true);if(pierwsza)serca++;pasek();
+   S.insertAdjacentHTML("beforeend",`<div class="karta">✔ ${w}</div>`);
+   dalej("Dalej",()=>{j++; j<3?pytanie():poDowodzie()})};
+  S.appendChild(b)})}
+function poDowodzie(){window.scrollTo(0,0);S.innerHTML=`<h2>${E[i].h}</h2><div class="karta">${E[i].po}</div>`;dalej("Dalej",()=>{i++;scena()})}
+function final(){const ocena=serca>=8?"Konstruktorzy proponują Ci katedrę.":serca>=5?"Klapaucjusz kiwa głową z umiarkowanym uznaniem.":"OHADM wychodzi za Ciebie warunkowo, z poprawką we wrześniu.";
+ S.innerHTML=`<h1>Haiku i wesele</h1><div class="karta"><pre>Rdza na trybikach.
+Pytam, czy to ty, miła —
+sprawdzam twój podpis.</pre></div>
+<div class="karta"><p>Na weselu bawią się maszyny i ludzie. Cyber-miód leje się strumieniami (szyfrowanymi), elektrycznego wina nie brakuje, a Trurl i Klapaucjusz wznoszą toast za Erotomana i hybrydę.</p><p><b>Wynik: ${serca}/9 za pierwszym razem, potknięć: ${pudla}.</b> ${ocena}</p></div>`;
+ dalej("Zagraj od nowa",()=>{i=j=serca=pudla=0;scena()})}
+scena();
+</script>
+</body></html>
